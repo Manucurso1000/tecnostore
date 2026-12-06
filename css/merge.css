@@ -1,0 +1,6 @@
+/* Estilos para el modo oscuro */
+
+body.modo-oscuro {
+    background-color: #171a21;
+    color: #f4f5f7;
+}

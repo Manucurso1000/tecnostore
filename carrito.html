@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoStore | Carrito</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="index.html" class="logo">Tecno<span>Store</span></a>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html" class="activo">Carrito <span id="contador-carrito" class="contador">0</span></a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor seccion">
+    <h1>Tu carrito</h1>
+
+    <div id="lista-carrito">
+      <p class="aviso">Tu carrito está vacío. Cuando agregues productos (lección 4) aparecerán aquí.</p>
+    </div>
+
+    <div class="resumen">
+      <p class="total">Total: <strong id="total-carrito">$0</strong></p>
+      <div class="acciones">
+        <button id="btn-vaciar" class="boton boton-secundario">Vaciar carrito</button>
+        <button id="btn-comprar" class="boton">Finalizar compra</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 TecnoStore. Proyecto final del curso de JavaScript.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

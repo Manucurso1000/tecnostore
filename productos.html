@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoStore | Productos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="index.html" class="logo">Tecno<span>Store</span></a>
+      <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html" class="activo">Productos</a>
+        <a href="carrito.html">Carrito <span id="contador-carrito" class="contador">0</span></a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor seccion">
+    <h1>Nuestros productos</h1>
+
+    <div class="filtros">
+      <input type="text" id="buscador" placeholder="Buscar producto...">
+
+      <select id="filtro-categoria">
+        <option value="todas">Todas las categorías</option>
+        <option value="celulares">Celulares</option>
+        <option value="notebooks">Notebooks</option>
+        <option value="accesorios">Accesorios</option>
+      </select>
+
+      <select id="orden">
+        <option value="">Ordenar por</option>
+        <option value="menor">Precio: menor a mayor</option>
+        <option value="mayor">Precio: mayor a menor</option>
+      </select>
+    </div>
+
+    <div id="lista-productos" class="grilla">
+      <p class="aviso">Aquí aparecerá el catálogo completo. Lo construiremos con JavaScript en las lecciones 2 y 3.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 TecnoStore. Proyecto final del curso de JavaScript.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

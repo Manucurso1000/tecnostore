@@ -1,0 +1,492 @@
+/* ===== Variables y reinicio ===== */
+:root {
+  --primario: #2563eb;
+  --primario-oscuro: #1d4ed8;
+  --oscuro: #0f172a;
+  --texto: #1e293b;
+  --gris: #64748b;
+  --fondo: #f8fafc;
+  --blanco: #ffffff;
+  --borde: #e2e8f0;
+  --radio: 12px;
+  --sombra: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Estructura general ===== */
+.contenedor {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+.seccion {
+  padding: 48px 0;
+}
+
+.seccion h1,
+.seccion h2 {
+  margin-bottom: 24px;
+  color: var(--oscuro);
+}
+
+.aviso {
+  color: var(--gris);
+  font-style: italic;
+}
+
+/* ===== Encabezado y menú ===== */
+.encabezado {
+  background: var(--oscuro);
+  color: var(--blanco);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu a {
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover,
+.menu a.activo {
+  border-bottom-color: #60a5fa;
+}
+
+.contador {
+  background: var(--primario);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 4px;
+  font-size: 0.8rem;
+}
+
+/* ===== Sección principal (hero) ===== */
+.hero {
+  background: linear-gradient(135deg, var(--oscuro), var(--primario));
+  color: var(--blanco);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 16px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  font-size: 1.1rem;
+}
+
+.hero .boton {
+  background: var(--blanco);
+  color: var(--primario);
+}
+
+/* ===== Botones ===== */
+.boton {
+  display: inline-block;
+  background: var(--primario);
+  color: var(--blanco);
+  border: 2px solid var(--primario);
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.boton:hover {
+  background: var(--primario-oscuro);
+}
+
+.boton-secundario {
+  background: var(--blanco);
+  color: var(--primario);
+}
+
+.boton-secundario:hover {
+  background: #eff6ff;
+}
+
+/* ===== Grilla, beneficios y tarjetas de producto ===== */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.beneficio,
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.beneficio h3 {
+  margin-bottom: 8px;
+  color: var(--oscuro);
+}
+
+/* Tarjetas de producto (las usaremos en la lección 2) */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.tarjeta .icono {
+  font-size: 3rem;
+}
+
+.tarjeta .precio {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primario);
+}
+
+.tarjeta .etiqueta {
+  align-self: center;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tarjeta .categoria {
+  color: var(--gris);
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.tarjeta .boton {
+  margin-top: auto;
+}
+
+/* Etiqueta de producto sin stock */
+.tarjeta .etiqueta-agotado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Botón desactivado */
+.boton:disabled,
+.boton:disabled:hover {
+  background: var(--gris);
+  border-color: var(--gris);
+  cursor: not-allowed;
+}
+
+/* ===== Filtros (página de productos) ===== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.filtros input,
+.filtros select {
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--blanco);
+}
+
+.filtros input {
+  flex: 1 1 220px;
+}
+
+/* ===== Carrito ===== */
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 2px solid var(--borde);
+}
+
+.total {
+  font-size: 1.4rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 12px;
+}
+
+/* ===== Formulario ===== */
+.formulario {
+  max-width: 600px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 32px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--primario);
+  border-color: transparent;
+}
+
+.error {
+  color: #dc2626;
+  min-height: 1.2em;
+  margin-top: 4px;
+}
+
+.mensaje-formulario {
+  margin-top: 16px;
+  font-weight: 600;
+  color: #16a34a;
+}
+
+/* ===== Pie de página ===== */
+.pie {
+  background: var(--oscuro);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 24px 0;
+  margin-top: 48px;
+}
+
+/* ===== Adaptación a celulares ===== */
+@media (max-width: 600px) {
+  .barra {
+    justify-content: center;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .item-carrito,
+  .resumen {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===== Productos dentro del carrito ===== */
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.item-info .icono {
+  font-size: 2rem;
+}
+
+.item-info h3 {
+  font-size: 1.05rem;
+  color: var(--oscuro);
+}
+
+.item-info .precio {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.item-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-cantidad {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--blanco);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.btn-cantidad:hover {
+  background: #eff6ff;
+}
+
+.item-subtotal {
+  min-width: 100px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.btn-quitar {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-quitar:hover {
+  text-decoration: underline;
+}
+
+/* ===== Modo oscuro (opcional) ===== */
+.btn-tema {
+  background: none;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 1rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+body.modo-oscuro {
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+body.modo-oscuro .seccion h1,
+body.modo-oscuro .seccion h2,
+body.modo-oscuro .beneficio h3,
+body.modo-oscuro .item-info h3 {
+  color: #f1f5f9;
+}
+
+body.modo-oscuro .tarjeta,
+body.modo-oscuro .beneficio,
+body.modo-oscuro .item-carrito,
+body.modo-oscuro .formulario {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.modo-oscuro .filtros input,
+body.modo-oscuro .filtros select,
+body.modo-oscuro .campo input,
+body.modo-oscuro .campo textarea,
+body.modo-oscuro .btn-cantidad,
+body.modo-oscuro .boton-secundario {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+body.modo-oscuro .resumen {
+  border-top-color: #334155;
+}
+
+/* ===== Validación del formulario ===== */
+.campo input.invalido,
+.campo textarea.invalido {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.mensaje-formulario.con-error {
+  color: #dc2626;
+}
+
+body.modo-oscuro .campo input.invalido,
+body.modo-oscuro .campo textarea.invalido {
+  background: #3b1d1d;
+  border-color: #f87171;
+}
+
+/* ===== Precio en dólares y cotización ===== */
+.tarjeta .precio-usd {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.info-dolar {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}

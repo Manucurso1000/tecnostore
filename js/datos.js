@@ -5,7 +5,7 @@
 // Catálogo de productos de TecnoStore
 
 const productos = [
-  { id: 1, nombre: "Smartphone Nova X", categoria: "celulares", precio: 450000, icono: "📱", destacado: true, oferta: false, stock: 30 },
+  { id: 1, nombre: "Smartphone Nova X", categoria: "celulares", precio: 20000, icono: "📱", destacado: true, oferta: true, stock: 30 },
   { id: 2, nombre: "Smartphone Lite 5G", categoria: "celulares", precio: 280000, icono: "📱", destacado: false, oferta: true, stock: 20 },
   { id: 3, nombre: "Notebook Pro 14", categoria: "notebooks", precio: 1250000, icono: "💻", destacado: true, oferta: false, stock: 5 },
   { id: 4, nombre: "Notebook Air 13", categoria: "notebooks", precio: 980000, icono: "💻", destacado: false, oferta: false, stock: 8 },

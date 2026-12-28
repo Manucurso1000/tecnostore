@@ -2,7 +2,7 @@
 :root {
   --primario: #7c3aed;
   --primario-oscuro: #6d28d9;
-  --oscuro: #0f172a;
+  --oscuro: #111827;
   --texto: #1e293b;
   --gris: #64748b;
   --fondo: #f8fafc;
@@ -494,10 +494,10 @@ body.modo-oscuro .campo textarea.invalido {
 }
 
 .aviso {
-    background-color: #fff3cd;
-    color: #664d03;
-    padding: 12px;
-    text-align: center;
-    font-weight: bold;
-    border-radius: 6px;
+  background-color: #fff3cd;
+  color: #664d03;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 6px;
 }
